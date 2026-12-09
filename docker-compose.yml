@@ -1,0 +1,9 @@
+services:
+  supa-study:
+    build: .
+    # Alternativ das fertige Image aus GitHub nutzen (siehe README):
+    # image: ghcr.io/DEIN-GITHUB-NAME/supa-study:latest
+    container_name: supa-study
+    ports:
+      - '8085:80'
+    restart: unless-stopped

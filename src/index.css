@@ -1,0 +1,117 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans:
+    ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif,
+    'Apple Color Emoji', 'Noto Color Emoji';
+  --font-display: ui-rounded, 'SF Pro Rounded', 'Nunito', ui-sans-serif, system-ui, sans-serif;
+
+  /* Ruhige, warme Grundfarben; Akzent Petrol, Highlight Bernstein. */
+  --color-paper: #f7f5f0;
+  --color-surface: #ffffff;
+  --color-sunken: #efece5;
+  --color-line: #e3dfd5;
+  --color-ink: #1d2321;
+  --color-ink-soft: #545c59;
+  --color-ink-faint: #646b68;
+
+  --color-accent: #0b6e69;
+  --color-accent-strong: #08534f;
+  --color-accent-soft: #d7ece9;
+  --color-on-accent: #ffffff;
+
+  --color-good: #1f7a3a;
+  --color-good-soft: #dcf0e1;
+  --color-bad: #b42318;
+  --color-bad-soft: #fbe4e1;
+  --color-warn: #8a5a00;
+  --color-warn-soft: #fdf0d2;
+
+  --radius-card: 1.25rem;
+  --shadow-card: 0 1px 2px rgb(29 35 33 / 0.06), 0 4px 16px rgb(29 35 33 / 0.05);
+}
+
+@layer base {
+  .dark {
+    --color-paper: #121615;
+    --color-surface: #1a201e;
+    --color-sunken: #0d1110;
+    --color-line: #2c3431;
+    --color-ink: #ecefed;
+    --color-ink-soft: #b3bbb8;
+    --color-ink-faint: #8f9894;
+    --color-accent: #4fc2b8;
+    --color-accent-strong: #7fd8cf;
+    --color-accent-soft: #163b38;
+    --color-on-accent: #06201e;
+    --color-good: #6fd08c;
+    --color-good-soft: #173523;
+    --color-bad: #ff8a7d;
+    --color-bad-soft: #3d1a16;
+    --color-warn: #f2c363;
+    --color-warn-soft: #3a2c0e;
+    --shadow-card: 0 1px 2px rgb(0 0 0 / 0.4);
+    color-scheme: dark;
+  }
+
+  html {
+    font-size: calc(var(--font-scale, 100) * 1%);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    @apply bg-paper text-ink font-sans antialiased;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 2px;
+    border-radius: 0.5rem;
+  }
+
+  .reduce-motion *,
+  .reduce-motion *::before,
+  .reduce-motion *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  dialog::backdrop {
+    background: rgb(10 14 13 / 0.45);
+    backdrop-filter: blur(2px);
+  }
+}
+
+@utility card {
+  @apply border-line bg-surface rounded-(--radius-card) border shadow-(--shadow-card);
+}
+
+@utility safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@utility animate-rise {
+  animation: rise 180ms ease-out both;
+}
